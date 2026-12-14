@@ -1,4 +1,4 @@
-# Lab 10 — Express + MongoDB API ของ Poom Café
+# Poom Café — backend (Express + MongoDB API)
 
 ```bash
 npm ci
@@ -30,5 +30,3 @@ MONGODB_URI="<URI ของคุณ>" npm run test:integration   # ต้อง
 `status` ของออร์เดอร์: `pending` → `preparing` → `ready` → `picked_up` (ออร์เดอร์ใหม่เป็น `pending` เสมอ) เดินหน้าได้ทีละขั้นเท่านั้น และแก้ `quantity`/`temperature`/`comment` ได้เฉพาะตอน `pending` ทั้งสองกฎตรวจที่ API (ยิงตรงก็ได้ 409)
 
 ข้อผิดพลาดใช้ `application/problem+json` และ `requestId` ใน body ตรงกับ header `X-Request-Id` ส่วน 500 ไม่ส่งรายละเอียดภายใน
-
-ต่างจาก Lab 09: id เป็น ObjectId (24 ตัวอักษร), ข้อมูลอยู่ถาวรใน MongoDB, ออร์เดอร์จำราคาตอนสั่ง, `/api/orders` แบ่งหน้า

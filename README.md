@@ -6,23 +6,17 @@
 
 ## โครงสร้าง
 
-| โฟลเดอร์ / ไฟล์ | Lab | เนื้อหา |
-|---|---|---|
-| `index.html`, `styles.css`, `script.js` | 01–04 | หน้าเมนูแบบ semantic HTML, CSS responsive, ฟอร์มสั่งเครื่องดื่มที่ validate ด้วย JavaScript |
-| `coffee-shop-react/` | 06–10 | React + Vite + TypeScript: component เมนู, ค้นหา, ฟอร์มสั่ง, service layer, เพิ่มเมนู |
-| `10-mongodb-coffee-api/` | 10 | Express + MongoDB Atlas: เมนูและออร์เดอร์เก็บถาวร, ออร์เดอร์จำราคาตอนสั่ง, PIN พนักงาน, สถานะออร์เดอร์ |
-| `docs/ReasoningTrace.md`, `docs/LearningJourneyDataset.md` | 01–10 | test case และหลักฐานของแต่ละ lab, บันทึกการเรียนรู้ |
+| โฟลเดอร์ | เนื้อหา |
+|---|---|
+| `backend/` | Express + MongoDB Atlas: เมนูและออร์เดอร์เก็บถาวร, ออร์เดอร์จำราคาตอนสั่ง, PIN พนักงาน, สถานะออร์เดอร์ (port 3001) |
+| `frontend/` | React + Vite + TypeScript: เมนู, ค้นหา, ฟอร์มสั่ง, รายการออร์เดอร์, โหมดพนักงาน (port 5173) |
 
-## วิธีรัน
+## วิธีรัน: เปิดสอง terminal
 
-Lab 01–04: เปิด `index.html` ใน browser
-
-### Lab 10 (แอปเต็ม): เปิดสอง terminal
-
-Terminal 1: API
+Terminal 1: backend
 
 ```bash
-cd 10-mongodb-coffee-api
+cd backend
 npm ci
 cp .env.example .env            # ใส่ MONGODB_URI ของ Atlas และ STAFF_PIN ของตัวเอง (ห้าม commit .env)
 npm run db:check                # ต้องได้ Database ping: OK
@@ -30,21 +24,21 @@ npm run seed                    # ใส่เมนูเริ่มต้น 
 npm run dev                     # API ที่ http://127.0.0.1:3001
 ```
 
-Terminal 2: หน้าเว็บ
+Terminal 2: frontend
 
 ```bash
-cd coffee-shop-react
+cd frontend
 npm ci
 npm run dev                     # หน้าเว็บที่ http://localhost:5173
 ```
 
-ทดสอบ: `npm test` ใน `10-mongodb-coffee-api` และ `npm run build` ใน `coffee-shop-react`
+ทดสอบ: `npm test` ใน `backend` และ `npm run build` ใน `frontend`
 
 
 ## ลูกค้า และ พนักงาน (STAFF_PIN)
 
 - **ลูกค้า** (ไม่ต้องใช้ PIN): ดูเมนู สั่งเครื่องดื่ม และดูสถานะออร์เดอร์ (รอทำ → กำลังทำ → เสร็จแล้ว รับได้เลย → รับแล้ว) หน้าจอรีเฟรชเองทุก 15 วินาที
-- **พนักงาน**: กด "🔒 พนักงาน" ที่มุมขวาบน แล้วใส่ PIN ให้ตรงกับ `STAFF_PIN` ใน `10-mongodb-coffee-api/.env` จะทำได้เพิ่ม
+- **พนักงาน**: กด "🔒 พนักงาน" ที่มุมขวาบน แล้วใส่ PIN ให้ตรงกับ `STAFF_PIN` ใน `backend/.env` จะทำได้เพิ่ม
   - เลื่อนสถานะออร์เดอร์ (เดินหน้าทีละขั้นเท่านั้น ถอยหลังไม่ได้)
   - แก้จำนวนแก้ว (ตอนสถานะยังเป็น "รอทำ") และลบออร์เดอร์
   - เพิ่มเมนูใหม่

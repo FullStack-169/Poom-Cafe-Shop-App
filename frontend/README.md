@@ -1,16 +1,17 @@
-# Poom Café — React + Vite (Lab 06–10)
+# Poom Café — frontend (React + Vite + TypeScript)
 
 ```bash
-npm install
+npm ci
 npm run dev      # http://localhost:5173
 npm run build    # ตรวจ TypeScript + สร้าง dist/
+npm run lint
 ```
 
-ตั้งแต่ Lab 09 หน้าเว็บโหลดเมนูและออร์เดอร์จาก Express API ผ่าน Vite proxy (`vite.config.ts`)
-ให้เปิด API ใน terminal อีกหน้าก่อน (ตั้งแต่ Lab 10 ใช้ API ใน `10-mongodb-coffee-api`):
+หน้าเว็บโหลดเมนูและออร์เดอร์จาก backend ผ่าน Vite proxy (`vite.config.ts` ส่ง `/api` ไปที่ port 3001)
+ให้เปิด backend ใน terminal อีกหน้าก่อน:
 
 ```bash
-cd ../10-mongodb-coffee-api && npm run dev   # port 3001
+cd ../backend && npm run dev   # port 3001
 ```
 
 - `src/types.ts` — type `Drink`, `Order`

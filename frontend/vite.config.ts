@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   server: {
-    // ระหว่างพัฒนา ส่ง /api ต่อไปยัง Express API (port 3001) — ตั้งแต่ Lab 10 คือ 10-mongodb-coffee-api
+    // ระหว่างพัฒนา ส่ง /api ต่อไปยัง backend (Express API, port 3001)
     proxy: { '/api': 'http://localhost:3001' },
   },
 })
